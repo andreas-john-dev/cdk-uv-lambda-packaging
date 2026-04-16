@@ -3,9 +3,7 @@ name = "custom-core"
 version = "0.1.0"
 description = "Add your description here"
 readme = "README.md"
-authors = [
-    { name = "joa44741", email = "john_andreas@gmx.net" }
-]
+authors = []
 requires-python = ">=3.14"
 dependencies = []
 

@@ -11,6 +11,8 @@ export interface CustomLambdaFunctionProps {
   handler: string;
   /** Lambda runtime. Defaults to PYTHON_3_14. */
   runtime?: lambda.Runtime;
+  /** Lambda architecture. Defaults to X86_64. */
+  architecture?: lambda.Architecture;
   /** Additional environment variables for the Lambda function */
   environment?: Record<string, string>;
 }
@@ -22,10 +24,13 @@ export class CustomLambdaFunction extends Construct {
     super(scope, id);
 
     const runtime = props.runtime ?? lambda.Runtime.PYTHON_3_14;
+    const architecture = props.architecture ?? lambda.Architecture.X86_64;
+    const dockerPlatform = architecture === lambda.Architecture.ARM_64 ? 'linux/arm64' : 'linux/amd64';
     const uvWorkspacePath = path.join(__dirname, '..', '..', 'lambda-code');
 
     this.function = new lambda.Function(this, 'Function', {
       runtime,
+      architecture,
       handler: props.handler,
       code: lambda.Code.fromAsset(uvWorkspacePath, {
         bundling: {
@@ -33,7 +38,9 @@ export class CustomLambdaFunction extends Construct {
             buildArgs: {
               IMAGE: runtime.bundlingImage.image,
             },
+            platform: dockerPlatform,
           }),
+          platform: dockerPlatform,
           command: [
             'bash', '-c',
             [

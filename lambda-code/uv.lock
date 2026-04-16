@@ -65,6 +65,12 @@ source = { editable = "shared-libs/custom-core" }
 name = "customer-models"
 version = "0.1.0"
 source = { editable = "customer-service/customer-models" }
+dependencies = [
+    { name = "pydantic" },
+]
+
+[package.metadata]
+requires-dist = [{ name = "pydantic", specifier = ">=2.13.1" }]
 
 [[package]]
 name = "get-customer"
