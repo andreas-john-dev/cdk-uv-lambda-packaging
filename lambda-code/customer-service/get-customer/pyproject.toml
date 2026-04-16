@@ -1,0 +1,25 @@
+[project]
+name = "get-customer"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "joa44741", email = "john_andreas@gmx.net" }
+]
+requires-python = ">=3.14"
+dependencies = [
+    "aws-lambda-powertools>=3.28.0",
+    "custom-core",
+    "customer-models",
+]
+
+[project.scripts]
+get-customer = "get_customer:main"
+
+[build-system]
+requires = ["uv_build>=0.8.11,<0.9.0"]
+build-backend = "uv_build"
+
+[tool.uv.sources]
+customer-models = { workspace = true }
+custom-core = { workspace = true }

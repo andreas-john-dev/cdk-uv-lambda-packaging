@@ -1,0 +1,16 @@
+[project]
+name = "cdk-uv-base"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.14"
+dependencies = []
+
+[tool.uv.workspace]
+members = [
+    "shared-libs/custom-core",
+    "order-service/create-order",
+    "order-service/order-models",
+    "customer-service/get-customer",
+    "customer-service/customer-models",
+]

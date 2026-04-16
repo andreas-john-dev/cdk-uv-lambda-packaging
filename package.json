@@ -8,6 +8,8 @@
     "build": "tsc",
     "watch": "tsc -w",
     "test": "jest",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix",
     "cdk": "cdk"
   },
   "devDependencies": {
